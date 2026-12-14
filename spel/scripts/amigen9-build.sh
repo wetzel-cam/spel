@@ -29,6 +29,7 @@ AWSCFNBOOTSTRAP="${SPEL_AWSCFNBOOTSTRAP}"
 AWSCLIV1SOURCE="${SPEL_AWSCLIV1SOURCE}"
 AWSCLIV2SOURCE="${SPEL_AWSCLIV2SOURCE:-https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip}"
 CLOUDPROVIDER="${SPEL_CLOUDPROVIDER:-aws}"
+DEFAULTUSER="${SPEL_DEFAULTUSER}"
 EXTRARPMS="${SPEL_EXTRARPMS}"
 FIPSDISABLE="${SPEL_FIPSDISABLE}"
 GRUBTMOUT="${SPEL_GRUBTMOUT:-5}"
@@ -590,6 +591,12 @@ function PostBuildString {
         err_exit "Using default chroot-env location [${AMIGENCHROOT}]" NONE
     else
         POSTBUILDCMD+="-m ${AMIGENCHROOT} "
+    fi
+
+    # Set the default user for the AMI if a value is provided
+    if [[ -n ${DEFAULTUSER:-} ]];
+    then
+        POSTBUILDCMD+="-p ${DEFAULTUSER} "
     fi
 
     # Set AMI starting time-zone

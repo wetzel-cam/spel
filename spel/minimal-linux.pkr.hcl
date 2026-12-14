@@ -556,6 +556,12 @@ variable "amigen9_boot_dev_label" {
   default     = "boot_disk"
 }
 
+variable "amigen9_ci_default_user" {
+  description = "the default username used for el9 amis"
+  type        = string
+  default     = "maintuser"
+}
+
 variable "amigen9_extra_rpms" {
   description = "List of package specs (rpm names or URLs to .rpm files) to install to the EL9 builders and images"
   type        = list(string)
@@ -1162,6 +1168,7 @@ build {
       "SPEL_AWSCLIV1SOURCE=${var.amigen_aws_cliv1_source}",
       "SPEL_AWSCLIV2SOURCE=${var.amigen_aws_cliv2_source}",
       "SPEL_CLOUDPROVIDER=aws",
+      "SPEL_DEFAULTUSER=${var.amigen9_default_user}",
       "SPEL_EXTRARPMS=${local.amigen9_extra_rpms}",
       "SPEL_FIPSDISABLE=${var.amigen_fips_disable}",
       "SPEL_GRUBTMOUT=${var.amigen_grub_timeout}",

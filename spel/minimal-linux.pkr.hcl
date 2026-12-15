@@ -67,10 +67,23 @@ variable "aws_ami_regions" {
   default     = []
 }
 
+variable "aws_ami_tags" {
+  description = "List of tags to add to the resulting AMI"
+  type        = map(string)
+  default     = {}
+
+}
+
 variable "aws_ami_users" {
   description = "List of account IDs that have access to launch the resulting AMIs"
   type        = list(string)
   default     = []
+}
+
+variable "aws_associate_public_ip_address" {
+  description = "Set true or false to explicitly enable or disable a public IP on the build instance. When null, the subnet's MapPublicIpOnLaunch setting applies. Setting any non-null value without aws_subnet_id causes Packer to pick a subnet (and therefore an availability zone) itself, rather than letting EC2 choose an AZ with capacity"
+  type        = bool
+  default     = null
 }
 
 variable "aws_instance_type" {
@@ -736,7 +749,7 @@ source "amazon-ebssurrogate" "base" {
   ami_regions                 = var.aws_ami_regions
   ami_users                   = var.aws_ami_users
   ami_virtualization_type     = "hvm"
-  associate_public_ip_address = true
+  associate_public_ip_address = var.aws_associate_public_ip_address
   communicator                = "ssh"
   deprecate_at                = local.aws_ami_deprecate_at
   ena_support                 = true
@@ -771,6 +784,7 @@ source "amazon-ebssurrogate" "base" {
     "diffie-hellman-group1-sha1"
   ]
   subnet_id                             = var.aws_subnet_id
+  tags                                  = var.aws_ami_tags
   temporary_security_group_source_cidrs = var.aws_temporary_security_group_source_cidrs
   use_create_image                      = true
   user_data_file                        = "${path.root}/userdata/userdata.cloud"

@@ -67,6 +67,13 @@ variable "aws_ami_regions" {
   default     = []
 }
 
+variable "aws_ami_tags" {
+  description = "List of tags to add to the resulting AMI"
+  type        = map(string)
+  default     = {}
+
+}
+
 variable "aws_ami_users" {
   description = "List of account IDs that have access to launch the resulting AMIs"
   type        = list(string)
@@ -771,6 +778,7 @@ source "amazon-ebssurrogate" "base" {
     "diffie-hellman-group1-sha1"
   ]
   subnet_id                             = var.aws_subnet_id
+  tags                                  = var.aws_ami_tags
   temporary_security_group_source_cidrs = var.aws_temporary_security_group_source_cidrs
   use_create_image                      = true
   user_data_file                        = "${path.root}/userdata/userdata.cloud"

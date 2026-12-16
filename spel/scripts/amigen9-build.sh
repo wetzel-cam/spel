@@ -596,7 +596,7 @@ function PostBuildString {
     # Set the default user for the AMI if a value is provided
     if [[ -n ${DEFAULTUSER:-} ]];
     then
-        POSTBUILDCMD+="-p ${DEFAULTUSER} "
+        POSTBUILDCMD+="-i ${DEFAULTUSER} "
     fi
 
     # Set AMI starting time-zone

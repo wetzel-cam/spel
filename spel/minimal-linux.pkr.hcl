@@ -570,7 +570,7 @@ variable "amigen9_boot_dev_label" {
 }
 
 variable "amigen9_ci_default_user" {
-  description = "the default username used for el9 amis"
+  description = "The default username used for EL9 AMIs"
   type        = string
   default     = "maintuser"
 }
@@ -874,7 +874,7 @@ locals {
   amigen9_storage_layout = join(",", var.amigen9_storage_layout)
 
   # Template the description string
-  description = "STIG-partitioned [*NOT HARDENED*], LVM-enabled, \"minimal\" %s, with updates through ${formatdate("YYYY-MM-DD", local.timestamp)}. Default username `maintuser`. See ${var.spel_description_url}."
+  description = "STIG-partitioned [*NOT HARDENED*], LVM-enabled, \"minimal\" %s, with updates through ${formatdate("YYYY-MM-DD", local.timestamp)}. Default username `${var.amigen9_ci_default_user}`. See ${var.spel_description_url}."
 
   # Calculate AWS AMI deprecate_at timestamp
   aws_ami_deprecate_at = var.spel_deprecation_lifetime != null ? timeadd(local.timestamp, var.spel_deprecation_lifetime) : null
@@ -1182,7 +1182,7 @@ build {
       "SPEL_AWSCLIV1SOURCE=${var.amigen_aws_cliv1_source}",
       "SPEL_AWSCLIV2SOURCE=${var.amigen_aws_cliv2_source}",
       "SPEL_CLOUDPROVIDER=aws",
-      "SPEL_DEFAULTUSER=${var.amigen9_default_user}",
+      "SPEL_DEFAULTUSER=${var.amigen9_ci_default_user}",
       "SPEL_EXTRARPMS=${local.amigen9_extra_rpms}",
       "SPEL_FIPSDISABLE=${var.amigen_fips_disable}",
       "SPEL_GRUBTMOUT=${var.amigen_grub_timeout}",

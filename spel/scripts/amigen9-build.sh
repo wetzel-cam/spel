@@ -34,6 +34,7 @@ EXTRARPMS="${SPEL_EXTRARPMS}"
 FIPSDISABLE="${SPEL_FIPSDISABLE}"
 GRUBTMOUT="${SPEL_GRUBTMOUT:-5}"
 HTTP_PROXY="${SPEL_HTTP_PROXY}"
+UNCONFINED="${SPEL_UNCONFINEUSR}"
 USEDEFAULTREPOS="${SPEL_USEDEFAULTREPOS:-true}"
 USEROOTDEVICE="${SPEL_USEROOTDEVICE:-true}"
 
@@ -597,6 +598,12 @@ function PostBuildString {
     if [[ -n ${DEFAULTUSER:-} ]];
     then
         POSTBUILDCMD+="-i ${DEFAULTUSER} "
+    fi
+
+    # Set the default user to have unrestriced user in SELinux
+    if [[ -n ${UNCONFINED:-} ]];
+    then
+        POSTBUILDCMD+="-u "
     fi
 
     # Set AMI starting time-zone

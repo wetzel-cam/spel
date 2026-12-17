@@ -574,6 +574,11 @@ variable "amigen9_ci_default_user" {
   type        = string
   default     = ""
 }
+
+variable "amigen9_ci_unconfine_default_user" {
+  description = "Set the default user to run unconfined in SELinux"
+  type = bool
+  default = false
 }
 
 variable "amigen9_extra_rpms" {
@@ -873,6 +878,7 @@ locals {
   amigen9_repo_names     = join(",", var.amigen9_repo_names)
   amigen9_repo_sources   = join(",", var.amigen9_repo_sources)
   amigen9_storage_layout = join(",", var.amigen9_storage_layout)
+  amigen9_ci_unconfine_default_user = var.amigen9_ci_unconfine_default_user ? "1" : ""
 
   # Template the description string
   description = "STIG-partitioned [*NOT HARDENED*], LVM-enabled, \"minimal\" %s, with updates through ${formatdate("YYYY-MM-DD", local.timestamp)}. Default username `${var.amigen9_ci_default_user}`. See ${var.spel_description_url}."
@@ -1187,6 +1193,7 @@ build {
       "SPEL_EXTRARPMS=${local.amigen9_extra_rpms}",
       "SPEL_FIPSDISABLE=${var.amigen_fips_disable}",
       "SPEL_GRUBTMOUT=${var.amigen_grub_timeout}",
+      "SPEL_UNCONFINEUSR=${local.amigen9_ci_unconfine_default_user}",
       "SPEL_USEDEFAULTREPOS=${var.amigen_use_default_repos}",
       "SPEL_USEROOTDEVICE=false",
     ]

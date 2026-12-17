@@ -570,9 +570,10 @@ variable "amigen9_boot_dev_label" {
 }
 
 variable "amigen9_ci_default_user" {
-  description = "The default username used for EL9 AMIs"
+  description = "The default username used for EL9 AMIs. The default is \"mainuser\"."
   type        = string
-  default     = "maintuser"
+  default     = ""
+}
 }
 
 variable "amigen9_extra_rpms" {
